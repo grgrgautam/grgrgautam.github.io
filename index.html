@@ -3,345 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gautam Singh | Full-Stack Developer & Technical Lead</title>
+<title>Gautam Singh | Full-Stack Developer &amp; Technical Lead</title>
 <meta name="description" content="Portfolio of Gautam Singh, Full-Stack Developer and Technical Lead specialising in Laravel, React and remote-first teams.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <style>
-/* ====== GITHUB-INSPIRED DARK THEME (with your original accents) ====== */
+/* ====== EDIT ME: colours ====== */
 :root{
-  --bg:#0d1117;            /* GitHub dark canvas */
-  --bg2:#161b22;           /* GitHub surface */
-  --panel:#161b22;         /* panel background */
-  --blue:#58a6ff;          /* GitHub accent blue */
-  --blue-soft:#79c0ff;
-  --gold:#ffc531;          /* keep your gold for highlights */
-  --text:#e6edf3;          /* GitHub text */
-  --muted:#8b949e;         /* GitHub muted */
-  --line:#30363d;          /* GitHub border */
-  --green:#2ea043;         /* GitHub green */
-  --purple:#bc8cff;
-  --card-bg:#161b22;
-  --card-hover:#1c2128;
+  --bg:#0d1117; --bg2:#161b22; --panel:rgba(22,27,34,.82);
+  --blue:#58a6ff; --blue-soft:#79c0ff; --gold:#e3b341; --green:#3fb950;
+  --text:#e6edf3; --muted:#8b949e; --line:#30363d;
+  --mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-  line-height:1.6;
-  overflow-x:clip;
-}
-a{color:var(--blue);text-decoration:none}
-a:hover{text-decoration:underline}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#12233f 0%,var(--bg) 62%) fixed;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;line-height:1.5;overflow-x:clip}
+a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.grid-bg{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(88,166,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(88,166,255,.06) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
 
-/* GitHub-style grid overlay - subtle */
-.grid-bg{
-  position:fixed;inset:0;z-index:-1;
-  background-image:
-    linear-gradient(rgba(88,166,255,.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(88,166,255,.04) 1px, transparent 1px);
-  background-size:48px 48px;
-  mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%);
-}
-
-/* ---------- GitHub top bar ---------- */
-header{
-  position:sticky;top:0;z-index:50;
-  background:var(--bg2);
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(12px);
-}
-.nav{
-  max-width:1240px;margin:auto;padding:12px 24px;
-  display:flex;align-items:center;gap:24px;
-}
+/* ---------- nav ---------- */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(22,27,34,.85);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:24px}
 .brand{display:flex;align-items:center;gap:12px;padding-right:20px;border-right:1px solid var(--line)}
-.logo{
-  font-family:'Orbitron',sans-serif;font-weight:800;font-size:24px;
-  color:var(--gold);letter-spacing:1px;
-}
+.logo{font-family:var(--mono);font-weight:800;font-size:24px;color:var(--gold);letter-spacing:1px}
 .logo b{color:var(--text)}
 .brand small{display:block;color:var(--muted);font-size:12px;line-height:1.2}
-.brand strong{font-size:15px;line-height:1.2;display:block;color:var(--text)}
-
+.brand strong{font-size:15px;line-height:1.2;display:block}
 nav{display:flex;gap:6px;margin:0 auto}
-nav a{
-  padding:9px 16px;border-radius:6px;font-size:14px;
-  color:var(--text);border:1px solid transparent;transition:.2s;
-  display:flex;align-items:center;gap:6px;
-}
-nav a:hover{background:var(--card-hover);border-color:var(--line);text-decoration:none}
-nav a.active{
-  background:rgba(88,166,255,.1);
-  border-color:var(--blue);
-  color:var(--blue);
-  box-shadow:0 0 0 1px var(--blue);
-}
-
-/* GitHub-style button */
-.btn{
-  display:inline-flex;align-items:center;gap:10px;
-  padding:8px 16px;border-radius:6px;
-  border:1px solid var(--line);
-  color:var(--text);font-weight:600;font-size:14px;
-  background:var(--bg2);transition:.2s;
-}
-.btn:hover{background:var(--card-hover);border-color:var(--blue);text-decoration:none}
-.btn.big{
-  padding:14px 32px;font-size:17px;
-  background:var(--green);color:#fff;border-color:transparent;
-}
-.btn.big:hover{background:#3fb950;border-color:transparent}
-
-.menu-btn{
-  display:none;margin-left:auto;background:var(--bg2);
-  border:1px solid var(--line);color:var(--text);
-  border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer;
-}
-.menu-btn:hover{background:var(--card-hover)}
-svg.i{
-  width:1em;height:1em;fill:none;stroke:currentColor;
-  stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;
-}
+nav a{padding:9px 16px;border-radius:999px;font-size:14px;color:var(--text);border:1px solid transparent;transition:.2s}
+nav a:hover{border-color:var(--line)}
+nav a.active{border-color:var(--gold);color:var(--gold);box-shadow:0 0 14px rgba(227,179,65,.25)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--gold);color:var(--gold);font-weight:600;font-size:14px;background:rgba(227,179,65,.06);box-shadow:0 0 18px rgba(227,179,65,.18);transition:.2s}
+.btn:hover{background:rgba(227,179,65,.18);transform:translateY(-1px)}
+.btn.big{padding:15px 38px;font-size:17px}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 12px;font:inherit}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* ---------- hero ---------- */
-.hero{
-  position:relative;min-height:calc(100vh - 66px);
-  max-width:1240px;margin:auto;padding:30px 24px 110px;
-  display:flex;flex-direction:column;align-items:center;
-}
-.stage{
-  position:relative;width:100%;height:560px;
-  display:flex;justify-content:center;align-items:center;
-}
+.hero{position:relative;min-height:calc(100vh - 66px);max-width:1240px;margin:auto;padding:30px 24px 110px;display:flex;flex-direction:column;align-items:center}
+.stage{position:relative;width:100%;height:560px;display:flex;justify-content:center;align-items:center}
 .core{position:relative;width:360px;height:360px;display:grid;place-items:center}
 .ring{position:absolute;border-radius:50%;border:2px solid transparent}
-.r1{
-  inset:0;border-top-color:var(--blue);border-bottom-color:var(--blue);
-  animation:spin 22s linear infinite;
-  box-shadow:0 0 40px rgba(88,166,255,.15);
-}
-.r2{
-  inset:22px;border:1.5px dashed rgba(88,166,255,.45);
-  animation:spin 40s linear infinite reverse;
-}
-.r3{
-  inset:48px;border-left-color:var(--gold);border-right-color:var(--gold);
-  opacity:.8;animation:spin 14s linear infinite;
-}
+.r1{inset:0;border-top-color:var(--blue);border-bottom-color:var(--blue);animation:spin 22s linear infinite;box-shadow:0 0 40px rgba(88,166,255,.25)}
+.r2{inset:22px;border:1.5px dashed rgba(88,166,255,.55);animation:spin 40s linear infinite reverse}
+.r3{inset:48px;border-left-color:var(--gold);border-right-color:var(--gold);opacity:.8;animation:spin 14s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-
-.avatar{
-  position:relative;width:236px;height:236px;border-radius:50%;
-  overflow:hidden;
-  background:var(--bg2);
-  display:grid;place-items:center;
-  box-shadow:0 0 40px rgba(88,166,255,.25), inset 0 0 40px rgba(88,166,255,.1);
-  border:2px solid var(--line);
-}
-.avatar span{
-  font-family:'Orbitron',sans-serif;font-weight:800;
-  font-size:74px;color:var(--blue-soft);
-  text-shadow:0 0 24px var(--blue);
-}
+.avatar{position:relative;width:236px;height:236px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#1f2a3a,#0d1117);display:grid;place-items:center;box-shadow:0 0 60px rgba(88,166,255,.45),inset 0 0 40px rgba(88,166,255,.3)}
+.avatar span{font-family:var(--mono);font-weight:800;font-size:74px;color:var(--blue-soft);text-shadow:0 0 24px var(--blue)}
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-
-.node{
-  position:absolute;width:210px;height:210px;border-radius:50%;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:18px;
-  background:var(--bg2);
-  border:1px solid var(--line);
-  box-shadow:0 0 0 1px rgba(88,166,255,.1);
-  transition:.25s;
-}
-.node::before{
-  content:"";position:absolute;inset:-9px;border-radius:50%;
-  border:1.5px dashed rgba(88,166,255,.3);
-  animation:spin 30s linear infinite;
-}
-.node:hover{
-  transform:scale(1.06);
-  border-color:var(--blue);
-  box-shadow:0 0 24px rgba(88,166,255,.3);
-  text-decoration:none;
-}
+.node{position:absolute;width:210px;height:210px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;background:radial-gradient(circle,rgba(22,27,34,.92),rgba(13,17,23,.92));border:1.5px solid var(--line);box-shadow:0 0 30px rgba(88,166,255,.25),inset 0 0 30px rgba(88,166,255,.12);transition:.25s}
+.node::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px dashed rgba(88,166,255,.35);animation:spin 30s linear infinite}
+.node:hover{transform:scale(1.06);border-color:var(--blue);box-shadow:0 0 44px rgba(88,166,255,.5)}
 .node .ic{font-size:34px;color:var(--blue);margin-bottom:4px}
 .node.t .ic{color:var(--gold)}
-.node h3{margin:0;font-size:20px;color:var(--text)}
+.node h3{margin:0;font-size:20px}
 .node p{margin:2px 0 8px;font-size:12px;color:var(--muted);line-height:1.35}
-.node .pill{
-  font-size:12px;padding:4px 14px;border-radius:999px;
-  border:1px solid var(--blue);color:var(--blue-soft);
-  transition:.2s;
-}
-.node:hover .pill{background:rgba(88,166,255,.15)}
-
-.n-about{left:6%;top:2%}
-.n-serv{right:6%;top:2%}
-.n-test{left:0;bottom:2%}
-.n-cont{right:0;bottom:2%}
-
-.hello{
-  display:flex;align-items:center;gap:14px;
-  color:var(--text);letter-spacing:4px;font-size:14px;
-  font-weight:600;margin-top:8px;
-}
-.hello::before,.hello::after{
-  content:"";width:90px;height:1px;
-  background:linear-gradient(90deg,transparent,var(--blue));
-}
+.node .pill{font-size:12px;padding:4px 14px;border-radius:999px;border:1px solid var(--blue);color:var(--blue-soft)}
+.n-about{left:6%;top:2%}.n-serv{right:6%;top:2%}.n-test{left:0;bottom:2%}.n-cont{right:0;bottom:2%}
+.hello{display:flex;align-items:center;gap:14px;color:var(--text);letter-spacing:4px;font-size:14px;font-weight:600;margin-top:8px}
+.hello::before,.hello::after{content:"";width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--blue))}
 .hello::after{transform:scaleX(-1)}
-
-h1{
-  margin:6px 0 4px;
-  font-size:clamp(46px,8vw,92px);
-  line-height:1.05;font-weight:800;letter-spacing:-1px;
-  text-align:center;
-  text-shadow:0 0 40px rgba(88,166,255,.2);
-}
+h1{margin:6px 0 4px;font-size:clamp(46px,8vw,92px);line-height:1.05;font-weight:800;letter-spacing:-1px;text-align:center;text-shadow:0 0 40px rgba(88,166,255,.4)}
 h1 em{font-style:normal;color:var(--gold)}
-.role{
-  letter-spacing:.35em;font-size:clamp(13px,2vw,19px);
-  text-align:center;margin:6px 0;color:var(--muted);
-}
-.tag{
-  display:flex;align-items:center;gap:20px;
-  color:var(--text);font-size:clamp(13px,1.8vw,19px);
-  margin:4px 0 26px;text-align:center;
-}
-.tag::before,.tag::after{
-  content:"";width:60px;height:1px;
-  background:var(--gold);opacity:.6;
-}
-.hero-foot{
-  position:absolute;left:24px;right:24px;bottom:24px;
-  display:flex;justify-content:space-between;align-items:center;
-  gap:16px;flex-wrap:wrap;
-}
-.status,.socials{
-  border:1px solid var(--line);
-  background:var(--panel);
-  border-radius:6px;padding:10px 16px;
-  display:flex;align-items:center;gap:12px;font-size:14px;
-}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-.socials{gap:4px;padding:6px 8px}
-.socials a{
-  width:38px;height:38px;display:grid;place-items:center;
-  border-radius:6px;font-size:20px;transition:.2s;color:var(--muted);
-}
-.socials a:hover{background:var(--card-hover);color:var(--blue);text-decoration:none}
+.role{letter-spacing:.35em;font-size:clamp(13px,2vw,19px);text-align:center;margin:6px 0}
+.tag{display:flex;align-items:center;gap:20px;color:var(--text);font-size:clamp(13px,1.8vw,19px);margin:4px 0 26px;text-align:center}
+.tag::before,.tag::after{content:"";width:60px;height:1px;background:var(--gold);opacity:.6}
+.hero-foot{position:absolute;left:24px;right:24px;bottom:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.status,.socials{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 20px;display:flex;align-items:center;gap:12px;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:#2ee56b;box-shadow:0 0 10px #2ee56b}
+.socials{gap:8px;padding:8px 10px}
+.socials a{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;font-size:20px;transition:.2s}
+.socials a:hover{background:rgba(88,166,255,.2);color:var(--gold)}
 
 /* ---------- sections ---------- */
-section{
-  max-width:1100px;margin:auto;padding:90px 24px 20px;
-  scroll-margin-top:70px;
-}
-.eyebrow{
-  font-family:'Orbitron',sans-serif;color:var(--blue);
-  letter-spacing:4px;font-size:12px;
-}
+section{max-width:1100px;margin:auto;padding:90px 24px 20px;scroll-margin-top:70px}
+.eyebrow{font-family:var(--mono);color:var(--blue);letter-spacing:4px;font-size:12px}
 h2{margin:6px 0 28px;font-size:clamp(30px,4.5vw,44px);line-height:1.15}
 h2 em{font-style:normal;color:var(--gold)}
-
-.panel{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:6px;padding:28px;
-  box-shadow:0 1px 3px rgba(0,0,0,.3);
-}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:inset 0 0 40px rgba(88,166,255,.06)}
 .two{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
-.stat{
-  border:1px solid var(--line);border-radius:6px;padding:14px;
-  background:var(--bg);
-}
-.stat b{
-  display:block;font-family:'Orbitron',sans-serif;
-  font-size:28px;color:var(--gold);
-}
+.stat{border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(13,17,23,.5)}
+.stat b{display:block;font-family:var(--mono);font-size:28px;color:var(--gold)}
 .stat span{font-size:13px;color:var(--muted)}
-
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
-.chip{
-  padding:4px 12px;border-radius:999px;
-  border:1px solid var(--line);font-size:13px;
-  background:var(--bg2);color:var(--text);
-}
-.chip.hot{border-color:var(--gold);color:var(--gold);background:rgba(255,197,49,.08)}
-
+.chip{padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;background:rgba(88,166,255,.08)}
+.chip.hot{border-color:var(--gold);color:var(--gold)}
 h4{margin:0;font-size:12px;letter-spacing:3px;color:var(--blue-soft)}
-
-/* GitHub-style timeline */
-.timeline{
-  margin-top:28px;border-left:2px solid var(--line);
-  padding-left:22px;display:flex;flex-direction:column;gap:22px;
-}
+.timeline{margin-top:28px;border-left:2px solid var(--line);padding-left:22px;display:flex;flex-direction:column;gap:22px}
 .tl{position:relative}
-.tl::before{
-  content:"";position:absolute;left:-29px;top:7px;
-  width:12px;height:12px;border-radius:50%;
-  background:var(--gold);box-shadow:0 0 12px var(--gold);
-}
-.tl h3{margin:0;font-size:17px;color:var(--text)}
-.tl h3 span{color:var(--blue-soft);font-weight:500}
+.tl::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.tl h3{margin:0;font-size:17px}.tl h3 span{color:var(--blue-soft);font-weight:500}
 .tl small{color:var(--muted)}
 .tl p{margin:6px 0 0;color:var(--text);opacity:.88;font-size:15px}
-
-/* GitHub-style cards */
-.cards{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:18px;
-}
-.card{
-  background:var(--card-bg);
-  border:1px solid var(--line);
-  border-radius:6px;padding:24px;transition:.25s;
-}
-.card:hover{
-  transform:translateY(-4px);
-  border-color:var(--blue);
-  box-shadow:0 0 0 1px var(--blue), 0 8px 24px rgba(0,0,0,.4);
-  background:var(--card-hover);
-}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 0 30px rgba(88,166,255,.25)}
 .card .ic{font-size:30px;color:var(--blue)}
-.card h3{margin:12px 0 6px;color:var(--text)}
-.card p{margin:0;color:var(--muted);font-size:15px}
-
+.card h3{margin:12px 0 6px}.card p{margin:0;color:var(--muted);font-size:15px}
 .quote p{font-style:italic;color:var(--text)}
-.quote .who{
-  margin-top:14px;color:var(--gold);
-  font-weight:600;font-size:14px;font-style:normal;
-}
-
+.quote .who{margin-top:14px;color:var(--gold);font-weight:600;font-size:14px;font-style:normal}
 .contact{text-align:center}
-.contact .list{
-  display:flex;flex-wrap:wrap;justify-content:center;
-  gap:14px;margin-top:24px;
-}
-.contact .list a{
-  display:flex;align-items:center;gap:10px;
-  border:1px solid var(--line);
-  border-radius:6px;padding:10px 20px;
-  background:var(--panel);transition:.2s;
-  color:var(--text);
-}
-.contact .list a:hover{
-  border-color:var(--blue);color:var(--blue);
-  text-decoration:none;background:var(--card-hover);
-}
-footer{
-  text-align:center;color:var(--muted);font-size:13px;
-  padding:60px 24px 40px;
-  border-top:1px solid var(--line);
-  margin-top:40px;
-}
+.contact .list{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:24px}
+.contact .list a{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:12px 22px;background:var(--panel);transition:.2s}
+.contact .list a:hover{border-color:var(--gold);color:var(--gold)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:60px 24px 40px}
 
 /* ---------- responsive ---------- */
 @media(max-width:1020px){
@@ -349,11 +114,7 @@ footer{
   .core{margin:10px 0;width:min(360px,100%);height:auto;aspect-ratio:1}
   .hello::before,.hello::after{width:30px}
   .tag::before,.tag::after{display:none}
-  .node{
-    position:relative;inset:auto;width:100%;max-width:420px;
-    height:auto;border-radius:12px;
-    flex-direction:row;gap:16px;text-align:left;padding:16px 20px;
-  }
+  .node{position:relative;inset:auto;width:100%;max-width:420px;height:auto;border-radius:22px;flex-direction:row;gap:16px;text-align:left;padding:16px 20px}
   .n-about,.n-serv,.n-test,.n-cont{left:auto;right:auto;top:auto;bottom:auto}
   .node::before{display:none}
   .node .ic{margin:0;font-size:32px}
@@ -364,26 +125,55 @@ footer{
   .two{grid-template-columns:1fr}
 }
 @media(max-width:820px){
-  nav{
-    display:none;position:absolute;top:100%;left:0;right:0;
-    flex-direction:column;background:var(--bg2);
-    padding:12px 24px 18px;border-bottom:1px solid var(--line);
-  }
+  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(13,17,23,.96);padding:12px 24px 18px;border-bottom:1px solid var(--line)}
   nav.open{display:flex}
   .menu-btn{display:block}
   .nav>.btn{display:none}
   .brand{border:0}
 }
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.btn.big{border-color:#2ea043;color:#fff;background:#238636;box-shadow:0 0 0 1px rgba(240,246,252,.1)}
+.btn.big:hover{background:#2ea043}
+.eyebrow{font-family:var(--mono);letter-spacing:1px;font-size:13px;color:var(--green)}
+.eyebrow::before{content:"~/ "}
+h1,h2{font-weight:600}
+.dot{background:var(--green);box-shadow:0 0 10px var(--green)}
+.status{border-radius:999px;border-color:rgba(46,160,67,.5);color:#7ee787;font-family:var(--mono);font-size:13px}
+.file{padding:0;overflow:hidden}
+.file-head{display:flex;align-items:center;gap:10px;padding:12px 18px;background:#161b22;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.file-head svg{color:var(--muted)}
+.file-head .mono{font-family:var(--mono);font-weight:400;color:var(--muted);margin-left:auto;font-size:12px}
+.file-body{padding:24px 28px}
+.file-body>p:first-child{margin-top:0}
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.repo{background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:.2s}
+.repo:hover{border-color:var(--blue)}
+.repo .top{display:flex;align-items:center;gap:8px}
+.repo .top svg{color:var(--muted)}
+.repo a.name{color:var(--blue);font-weight:600;font-size:15px;word-break:break-word}
+.repo a.name:hover{text-decoration:underline}
+.repo .badge{margin-left:auto;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--muted)}
+.repo p{margin:0;color:var(--muted);font-size:13px;flex:1}
+.repo .meta{display:flex;gap:16px;font-size:12px;color:var(--muted);align-items:center}
+.repo .meta span{display:inline-flex;align-items:center;gap:5px}
+.lang{width:12px;height:12px;border-radius:50%;display:inline-block}
+.gh-stats{display:flex;gap:10px;flex-wrap:wrap;margin:-8px 0 20px;font-size:14px;color:var(--muted)}
+.gh-stats b{color:var(--text)}
+.note{color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:8px;padding:16px;grid-column:1/-1}
+.chart[hidden]{display:none}
+.chart{width:100%;max-width:100%;display:block;filter:brightness(1.05)}
+.card,.panel,.node{border-radius:12px}
+.node{border-radius:50%}
 </style>
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="repo" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="fork" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 12v5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
   <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
   <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
   <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
@@ -412,10 +202,11 @@ footer{
       <a href="#home" class="active"><svg class="i"><use href="#home"/></svg> Home</a>
       <a href="#about"><svg class="i"><use href="#user"/></svg> About Me</a>
       <a href="#services"><svg class="i"><use href="#gear"/></svg> Services</a>
+      <a href="#projects"><svg class="i"><use href="#repo"/></svg> Projects</a>
       <a href="#testimonials"><svg class="i"><use href="#star"/></svg> Testimonials</a>
       <a href="#contact"><svg class="i"><use href="#mail"/></svg> Contact</a>
     </nav>
-    <!-- GitHub-style resume button -->
+    <!-- EDIT ME: put your PDF resume next to index.html with this exact name -->
     <a class="btn" href="Gautam_Singh_Resume.pdf" download><svg class="i"><use href="#dl"/></svg> Download CV</a>
   </div>
 </header>
@@ -426,7 +217,7 @@ footer{
   <div class="stage">
     <div class="core" aria-hidden="false">
       <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
-      <!-- Photo/initials -->
+      <!-- EDIT ME: add your photo as photo.jpg next to index.html; initials show until then -->
       <div class="avatar"><span>GS</span><img src="photo.jpg" alt="Portrait of Gautam Singh" onerror="this.remove()"></div>
     </div>
 
@@ -445,7 +236,8 @@ footer{
   <div class="hero-foot">
     <div class="status"><span class="dot"></span> Available for Freelance Projects</div>
     <div class="socials">
-      <a href="https://github.com/YOUR-GITHUB-USERNAME" aria-label="GitHub"><svg class="i"><use href="#gh"/></svg></a>
+      <!-- EDIT ME: replace YOUR-GITHUB-USERNAME -->
+      <a data-gh="" href="https://github.com/YOUR-GITHUB-USERNAME" aria-label="GitHub"><svg class="i"><use href="#gh"/></svg></a>
       <a href="https://linkedin.com/in/gautam-singh-47ab538b" aria-label="LinkedIn"><svg class="i"><use href="#in"/></svg></a>
       <a href="mailto:gsgsgautam@gmail.com" aria-label="Email"><svg class="i"><use href="#mail"/></svg></a>
     </div>
@@ -457,14 +249,17 @@ footer{
   <div class="eyebrow">ABOUT ME</div>
   <h2>Code, design and <em>leadership</em></h2>
   <div class="two">
-    <div class="panel">
-      <p style="margin-top:0">Self-motivated Full-Stack Developer with <b style="color:var(--gold)">6+ years</b> of experience delivering scalable web solutions in fully remote and distributed team environments. I lead cross-functional teams, own end-to-end product lifecycles, and turn complex business requirements into elegant technical architectures without needing daily supervision.</p>
+    <div class="panel file">
+      <div class="file-head"><svg class="i"><use href="#book"/></svg> README.md <span class="mono">about me</span></div>
+      <div class="file-body">
+      <p>Self-motivated Full-Stack Developer with <b style="color:var(--gold)">6+ years</b> of experience delivering scalable web solutions in fully remote and distributed team environments. I lead cross-functional teams, own end-to-end product lifecycles, and turn complex business requirements into elegant technical architectures without needing daily supervision.</p>
       <p>Expert in Laravel, React and cloud-based deployments, with a strong design eye for seamless UX/UI. I thrive in asynchronous workflows, written documentation and outcome-driven work across time zones.</p>
       <div class="stats">
         <div class="stat"><b>40%</b><span>faster page loads</span></div>
         <div class="stat"><b>30%</b><span>fewer delivery delays</span></div>
         <div class="stat"><b>25%</b><span>more repeat business</span></div>
         <div class="stat"><b>5</b><span>person team led</span></div>
+      </div>
       </div>
     </div>
     <div class="panel">
@@ -498,10 +293,24 @@ footer{
   </div>
 </section>
 
+<!-- ================= PROJECTS (live from GitHub) ================= -->
+<section id="projects">
+  <div class="eyebrow">PROJECTS</div>
+  <h2>Popular <em>repositories</em></h2>
+  <div class="gh-stats" id="ghStats"></div>
+  <div class="repos" id="repos"><div class="note">Loading repositories from GitHub…</div></div>
+  <div class="panel file" style="margin-top:28px">
+    <div class="file-head"><svg class="i"><use href="#gh"/></svg> Contribution activity <span class="mono">last 12 months</span></div>
+    <div class="file-body"><img class="chart" id="chart" alt="GitHub contribution graph" loading="lazy" hidden><div id="chartNote" style="color:var(--muted);font-size:14px">Your contribution graph will appear here once your GitHub username is set.</div></div>
+  </div>
+  <p style="text-align:center;margin-top:22px"><a class="btn" data-gh="" href="#" style="color:var(--blue-soft);border-color:var(--line);background:transparent;box-shadow:none"><svg class="i"><use href="#gh"/></svg> View all on GitHub</a></p>
+</section>
+
 <!-- ================= TESTIMONIALS ================= -->
 <section id="testimonials">
   <div class="eyebrow">TESTIMONIALS</div>
   <h2>What clients <em>say</em></h2>
+  <!-- EDIT ME: replace these placeholders with real quotes (with permission) -->
   <div class="cards">
     <div class="card quote"><p>“[Add a real client quote here.]”</p><div class="who">Client name · Company</div></div>
     <div class="card quote"><p>“[Add a real client quote here.]”</p><div class="who">Client name · Company</div></div>
@@ -518,8 +327,8 @@ footer{
     <a href="mailto:gsgsgautam@gmail.com"><svg class="i"><use href="#mail"/></svg> gsgsgautam@gmail.com</a>
     <a href="tel:+918005612871"><svg class="i"><use href="#phone"/></svg> +91 8005612871</a>
     <a href="https://linkedin.com/in/gautam-singh-47ab538b"><svg class="i"><use href="#in"/></svg> LinkedIn</a>
-    <a href="https://github.com/YOUR-GITHUB-USERNAME"><svg class="i"><use href="#gh"/></svg> GitHub</a>
-    <span style="display:flex;align-items:center;gap:10px;padding:10px 20px;color:var(--muted);border:1px solid var(--line);border-radius:6px;background:var(--panel)"><svg class="i"><use href="#pin"/></svg> Delhi, India</span>
+    <a data-gh="" href="https://github.com/YOUR-GITHUB-USERNAME"><svg class="i"><use href="#gh"/></svg> GitHub</a>
+    <span style="display:flex;align-items:center;gap:10px;padding:12px 22px;color:var(--muted)"><svg class="i"><use href="#pin"/></svg> Delhi, India</span>
   </div>
 </section>
 </main>
@@ -527,6 +336,8 @@ footer{
 <footer>© <span id="yr"></span> Gautam Singh. Built with HTML &amp; CSS.</footer>
 
 <script>
+/* ====== EDIT ME: your GitHub username (the only place you need to change) ====== */
+const GH_USER='YOUR-GITHUB-USERNAME';
 document.getElementById('yr').textContent=new Date().getFullYear();
 const nav=document.getElementById('nav'),btn=document.getElementById('menuBtn');
 btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
@@ -536,6 +347,38 @@ const links=[...nav.querySelectorAll('a')];
 const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s=>s&&io.observe(s));
+
+// ---- GitHub integration ----
+document.querySelectorAll('a[data-gh]').forEach(a=>a.href='https://github.com/'+GH_USER);
+(async()=>{
+  const box=document.getElementById('repos'),note=t=>{box.innerHTML='';const d=document.createElement('div');d.className='note';d.textContent=t;box.appendChild(d)};
+  if(GH_USER.startsWith('YOUR-')){note('Set GH_USER at the top of the script to show your repositories here.');return}
+  const chart=document.getElementById('chart');
+  chart.src='https://ghchart.rshah.org/3fb950/'+encodeURIComponent(GH_USER);
+  chart.onload=()=>{chart.hidden=false;document.getElementById('chartNote').remove()};
+  const colors={JavaScript:'#f1e05a',PHP:'#4F5D95',TypeScript:'#3178c6',HTML:'#e34c26',CSS:'#563d7c',Python:'#3572A5',Blade:'#f7523f',Vue:'#41b883',Java:'#b07219',Shell:'#89e051','C#':'#178600'};
+  try{
+    const [u,r]=await Promise.all([fetch('https://api.github.com/users/'+GH_USER).then(x=>x.json()),fetch('https://api.github.com/users/'+GH_USER+'/repos?per_page=100&sort=updated').then(x=>x.json())]);
+    if(!Array.isArray(r)) throw 0;
+    const st=document.getElementById('ghStats');
+    st.innerHTML='';
+    [['Public repos',u.public_repos],['Followers',u.followers],['Following',u.following]].forEach(([k,v])=>{const e=document.createElement('span');e.innerHTML='<b></b> '+k;e.firstChild.textContent=v;st.appendChild(e)});
+    const top=r.filter(x=>!x.fork).sort((a,b)=>b.stargazers_count-a.stargazers_count||new Date(b.pushed_at)-new Date(a.pushed_at)).slice(0,6);
+    if(!top.length){note('No public repositories yet.');return}
+    box.innerHTML='';
+    top.forEach(x=>{
+      const c=document.createElement('div');c.className='repo';
+      c.innerHTML='<div class="top"><svg class="i"><use href="#repo"/></svg><a class="name" target="_blank" rel="noopener"></a><span class="badge">Public</span></div><p></p><div class="meta"></div>';
+      const a=c.querySelector('a');a.href=x.html_url;a.textContent=x.name;
+      c.querySelector('p').textContent=x.description||'No description provided.';
+      const m=c.querySelector('.meta');
+      if(x.language){const l=document.createElement('span');l.innerHTML='<i class="lang"></i> ';l.firstChild.style.background=colors[x.language]||'#8b949e';l.append(x.language);m.appendChild(l)}
+      const s1=document.createElement('span');s1.textContent='★ '+x.stargazers_count;m.appendChild(s1);
+      const s2=document.createElement('span');s2.innerHTML='<svg class="i"><use href="#fork"/></svg> ';s2.append(x.forks_count);m.appendChild(s2);
+      box.appendChild(c);
+    });
+  }catch(e){note('Could not load repositories right now. Please check back soon or visit my GitHub profile.')}
+})();
 </script>
 </body>
 </html>
